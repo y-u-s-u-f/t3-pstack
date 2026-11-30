@@ -93,7 +93,7 @@ describe("regions", () => {
     const once = applyRegions(file, text, models, { strict: true });
     expect(once).not.toContain("stale");
     expect(once).toContain("## After\nkeep\n");
-    expect(once).toContain("- swarm workers: `claudeAgent/claude-opus-5-5 effort=high`");
+    expect(once).toContain("- swarm workers: `opencode/opencode-go/deepseek-v4.1-flash variant=high`");
     expect(applyRegions(file, once, models, { strict: true })).toBe(once);
   });
 
@@ -268,7 +268,7 @@ describe("deriveT3", () => {
     expect(out).toContain("body\n\n## Models\n\nRole defaults on T3, stamped from `plugins/pstack/models.json`.");
     expect(out).toContain("`t3-pstack-models.md`");
     expect(out).toContain("It splits at its first `/`");
-    expect(out.endsWith("- swarm workers: `claudeAgent/claude-opus-5-5 effort=high`\n")).toBe(true);
+    expect(out.endsWith("- swarm workers: `opencode/opencode-go/deepseek-v4.1-flash variant=high`\n")).toBe(true);
     expect(deriveT3("plugins/pstack/skills/swarm/SKILL.md", out, models)).toBe(out);
   });
 

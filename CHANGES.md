@@ -2,6 +2,18 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first. The Cursor-to-T3 rewrite rules live in [`tools/substitutions.json`](tools/substitutions.json), and the [sync boundary](CONTRIBUTING.md#the-sync-boundary) in `CONTRIBUTING.md` defines how a change to upstream's skill content is declared.
 
+## 2.9.0-fleet.1 - Fleet routing, DeepSeek swarms, and PR attribution
+
+A personal fork of t3-pstack 2.9.0. It changes the model defaults and adds local routing rules, without touching the hooks or the installer.
+
+- `models.json` moves `default` to Opus 5.5 at `effort=high`, `fast` (the `swarm workers` tier) to `opencode/opencode-go/deepseek-v4.1-flash variant=high`, and `panel` and `judges` to Opus 5.5, GPT-6.2 Astra, and Gemini 4 Neon, each at `high`. Fable 5.2 leaves the default panel.
+- `poteto-mode/routing-policy.md` is new. It sets Neon as the orchestrator with Opus as fallback, a high-effort default capped at `xhigh`, Astra for independent review and scoped hard implementation, Sol for routine review and bug-fix, perf, and hillclimb work, and on-demand Fable for planning, consultation, and escalation, which replaces the two-failure rule. poteto-mode's Subagents section points to it.
+- `swarm/deepseek-workers.md` is new. It carries the DeepSeek V4.1 Flash rules: the brief contract, `high` by default, `low` for mechanical work, never `max`, waves of 8 to 16 workers, fixed-point re-hunt loops, the OpenCode Go allowance and peak windows, and literal proof with empty replies counted as failures. `/swarm` Phase A step 3 points to it.
+- `worker.md` and the Opening a PR playbook end the PR body with `## Authored by`, naming the models and tool that made the change.
+- `tools/forks.json` declares `swarm/SKILL.md` and `worker.md` as forks and extends the reasons for the two forks this release edits again.
+
+No user has to act, and neither hooks file changes. Sync `fleet/t3-pstack-models.md` (linked to `~/.config/t3-pstack/models.md`) across machines for the full per-role sheet.
+
 ## 2.9.0 - /statechart charts a Lean 4 proof and flags each unproven gap
 
 t3-pstack moves to Lauren Tan's pstack at cursor/plugins `4d5593e` ([pstack #1366](https://github.com/cursor/plugins/pull/1366)) for all three components, and pstack's version moves from 0.15.48 to 0.15.49. Only the `statechart` skill and its poteto-help row changed upstream. cursor-team-kit and thermos have no change between `9e278fe` and `4d5593e`, and their pins move with pstack's.

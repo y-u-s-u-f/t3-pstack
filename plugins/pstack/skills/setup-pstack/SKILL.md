@@ -57,15 +57,15 @@ Overwrite the sheet with the candidate, creating its directory and writing throu
 # `inherit-parent` or `auto` as a value: the role runs on the parent chat's model (`delegate_task` omits `target`). Alias entries in a panel list still count toward its fan-out.
 # defaults: 3
 # budget: large (xhigh)
-feature, refactoring: claudeAgent/claude-opus-5-5 effort=xhigh
-bug-fix: claudeAgent/claude-opus-5-5 effort=xhigh
-perf-issue: claudeAgent/claude-opus-5-5 effort=xhigh
-hillclimb: claudeAgent/claude-opus-5-5 effort=xhigh
-judgment and prose: claudeAgent/claude-opus-5-5 effort=xhigh
-arena runners: claudeAgent/claude-fable-5-2 effort=high, claudeAgent/claude-opus-5-5 effort=high, antigravity/gemini-4-neon thought_level=xhigh
-arena cross-judge pool: claudeAgent/claude-opus-5-5 effort=high, antigravity/gemini-4-neon thought_level=xhigh
-swarm workers: claudeAgent/claude-opus-5-5 effort=high
-interrogate reviewers: claudeAgent/claude-fable-5-2 effort=high, claudeAgent/claude-opus-5-5 effort=high, antigravity/gemini-4-neon thought_level=xhigh
+feature, refactoring: claudeAgent/claude-opus-5-5 effort=high
+bug-fix: claudeAgent/claude-opus-5-5 effort=high
+perf-issue: claudeAgent/claude-opus-5-5 effort=high
+hillclimb: claudeAgent/claude-opus-5-5 effort=high
+judgment and prose: claudeAgent/claude-opus-5-5 effort=high
+arena runners: claudeAgent/claude-opus-5-5 effort=high, codex/gpt-6.2-astra reasoningEffort=high, antigravity/gemini-4-neon thought_level=high
+arena cross-judge pool: codex/gpt-6.2-astra reasoningEffort=high, claudeAgent/claude-opus-5-5 effort=high, antigravity/gemini-4-neon thought_level=high
+swarm workers: opencode/opencode-go/deepseek-v4.1-flash variant=high
+interrogate reviewers: claudeAgent/claude-opus-5-5 effort=high, codex/gpt-6.2-astra reasoningEffort=high, antigravity/gemini-4-neon thought_level=high
 session hook: on
 ```
 

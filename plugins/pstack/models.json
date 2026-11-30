@@ -1,15 +1,16 @@
 {
   "tiers": {
-    "default": "claudeAgent/claude-opus-5-5 effort=xhigh",
-    "fast": "claudeAgent/claude-opus-5-5 effort=high",
+    "default": "claudeAgent/claude-opus-5-5 effort=high",
+    "fast": "opencode/opencode-go/deepseek-v4.1-flash variant=high",
     "panel": [
-      "claudeAgent/claude-fable-5-2 effort=high",
       "claudeAgent/claude-opus-5-5 effort=high",
-      "antigravity/gemini-4-neon thought_level=xhigh"
+      "codex/gpt-6.2-astra reasoningEffort=high",
+      "antigravity/gemini-4-neon thought_level=high"
     ],
     "judges": [
+      "codex/gpt-6.2-astra reasoningEffort=high",
       "claudeAgent/claude-opus-5-5 effort=high",
-      "antigravity/gemini-4-neon thought_level=xhigh"
+      "antigravity/gemini-4-neon thought_level=high"
     ]
   },
   "roles": [

@@ -116,13 +116,15 @@ describe("checkSheet against a catalog", () => {
 
   test("a catalog that lists each option's values as a plain array, as orchestrator_capabilities returns, checks values", () => {
     // A copy of a live orchestrator_capabilities result, trimmed to four
-    // providers. It lists no Fable 5.2 and no antigravity instance, so only the
-    // tier defaults that name those fail; the Opus defaults pass.
+    // providers. It lists no GPT-6.2 Astra and no antigravity or opencode
+    // instance, so only the tier defaults that name those fail; the Opus
+    // defaults pass.
     const values = JSON.parse(readFileSync(join(root, "tests/fixtures/t3-catalog-values.json"), "utf8"));
     const problems = (lines) => check(lines.join("\n"), values);
     const missingDefault = (p) =>
-      p.includes('(no line, tier default): claudeAgent/claude-fable-5-2: "claudeAgent" does not list model "claude-fable-5-2"') ||
-      p.includes('(no line, tier default): antigravity/gemini-4-neon: no provider instance "antigravity" in this T3');
+      p.includes('(no line, tier default): codex/gpt-6.2-astra: "codex" does not list model "gpt-6.2-astra"') ||
+      p.includes('(no line, tier default): antigravity/gemini-4-neon: no provider instance "antigravity" in this T3') ||
+      p.includes('(no line, tier default): opencode/opencode-go/deepseek-v4.1-flash: no provider instance "opencode" in this T3');
     const valid = [
       "bug-fix: claudeAgent/claude-opus-5-5 effort=high fastMode=true",
       "feature, refactoring: codex/gpt-6.1-sol reasoningEffort=xhigh serviceTier=priority",
