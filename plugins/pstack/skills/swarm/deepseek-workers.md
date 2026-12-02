@@ -1,6 +1,6 @@
 # DeepSeek workers (fleet fork)
 
-How any orchestrator, Neon or Opus, runs `/swarm` when `swarm workers` is DeepSeek V4.1 Flash. The orchestrator plans, decides, and reviews. The workers do the reads, edits, searches, and test runs.
+How any orchestrator, Neon or Opus, runs `/swarm` when `swarm workers` is DeepSeek V4.1 Flash. Use DeepSeek V4.1 Flash only for `/swarm`; outside `/swarm`, verification, trivial or mechanical edits, research sweeps, and bug hunts run on Opus 5.5 per [`../poteto-mode/routing-policy.md`](../poteto-mode/routing-policy.md). Inside `/swarm`, the orchestrator plans, decides, and reviews, and the workers do the reads, edits, searches, and test runs.
 
 ## Target
 
@@ -12,8 +12,8 @@ How any orchestrator, Neon or Opus, runs `/swarm` when `swarm workers` is DeepSe
 }
 ```
 
-- `variant=high` is the default: research sweeps, bug hunts, multi-file tracing, verification.
-- `variant=low` for mechanical edits and simple checks.
+- `variant=high` is the default for `/swarm` workers (research sweeps, bug hunts, multi-file tracing, verification inside a swarm).
+- `variant=low` for mechanical `/swarm` slices and simple checks.
 - Never `max` by default. It over-engineers and falls into chain-of-thought repetition loops that stall or end with an empty final reply.
 
 ## Waves

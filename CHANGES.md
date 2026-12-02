@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first. The Cursor-to-T3 rewrite rules live in [`tools/substitutions.json`](tools/substitutions.json), and the [sync boundary](CONTRIBUTING.md#the-sync-boundary) in `CONTRIBUTING.md` defines how a change to upstream's skill content is declared.
 
+## 2.9.1-fleet.2 - Restrict DeepSeek V4.1 Flash to /swarm
+
+- `poteto-mode/routing-policy.md`, `poteto-mode/SKILL.md`, and `swarm/deepseek-workers.md` restrict `swarm workers` (`opencode/opencode-go/deepseek-v4.1-flash`) to `/swarm` only. Verification, trivial or mechanical edits, parallel research sweeps, fixed-point bug hunts, and CLI or test checks outside `/swarm` run on Claude Opus 5.5 (`claudeAgent/claude-opus-5-5 effort=high`, stepping down to `effort=medium` for straightforward or mechanical work).
+
 ## 2.9.1-fleet.1 - Merge upstream 2.9.1
 
 Merged `chhoumann/t3-pstack` `2.9.1` into the personal fleet fork.

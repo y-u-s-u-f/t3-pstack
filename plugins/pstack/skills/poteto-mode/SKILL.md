@@ -93,8 +93,8 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
 
-**Local routing overrides.** [`routing-policy.md`](routing-policy.md) sets this fork's routing: a high-effort default, a thin orchestrator, Astra for scoped implementation and independent review, and on-demand Fable for planning and consultation.
-It overrides the two-failure rule above.
+**Local routing overrides.** [`routing-policy.md`](routing-policy.md) sets this fork's routing: a high-effort default, a thin orchestrator, Astra for scoped implementation and independent review, on-demand Fable for planning and consultation, and Opus 5.5 for verification and trivial mechanical edits (`swarm workers` is for `/swarm` only).
+It overrides the two-failure rule above and the `swarm workers` routing for trivial mechanical edits and verification.
 
 **Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs with the entry's reasoning option (`effort` on Claude, `reasoningEffort` on Codex and Grok, `thought_level` on Antigravity). The `/setup-pstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Opus 5.5 runs at standard speed, so leave out `fastMode`, which on T3 is a priced fast mode. Verification always runs on the `swarm workers` entry (default in the **swarm** skill's Models section). A Gemini seat runs at an `xhigh` reasoning level unless its line names another level. If `delegate_task` rejects an entry, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then another target of the same family from `orchestrator_capabilities`, then omit `target`. Say so.
 

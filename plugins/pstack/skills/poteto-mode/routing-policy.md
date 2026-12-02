@@ -10,7 +10,7 @@ Keep the main thread thin. Delegate bulk file reads, multi-file edits, and paral
 
 ## Effort
 
-Subagents start at `high` (`effort=high`, `reasoningEffort=high`, `thought_level=high`, `variant=high`). Step down to `medium`, or `low` on DeepSeek, for straightforward or mechanical work. Raise to `xhigh` only for the hardest architecture, concurrency, or security work. Never go above `xhigh`, and never pass `fastMode`.
+Subagents start at `high` (`effort=high`, `reasoningEffort=high`, `thought_level=high`, `variant=high`). Step down to `medium` (or `low` on DeepSeek for mechanical `/swarm` slices) for straightforward or mechanical work. Raise to `xhigh` only for the hardest architecture, concurrency, or security work. Never go above `xhigh`, and never pass `fastMode`.
 
 ## GPT-6.2 Astra and Sol
 
@@ -35,4 +35,6 @@ UI animation, visual polish, and computer use get no model roles of their own. R
 
 ## DeepSeek swarms
 
-Parallel fan-out, research sweeps, fixed-point bug hunts, mechanical edits, and CLI or test verification go to `swarm workers` (`opencode/opencode-go/deepseek-v4.1-flash`), run per [`../swarm/deepseek-workers.md`](../swarm/deepseek-workers.md).
+`swarm workers` (`opencode/opencode-go/deepseek-v4.1-flash`), run per [`../swarm/deepseek-workers.md`](../swarm/deepseek-workers.md), is only for `/swarm`.
+
+This overrides the rules in [`SKILL.md`](SKILL.md) that send verification and trivial mechanical edits to `swarm workers`. Outside `/swarm`, verification, trivial or mechanical edits, parallel research sweeps, fixed-point bug hunts, and CLI or test checks run on Claude Opus 5.5 (`claudeAgent/claude-opus-5-5 effort=high`, stepping down to `effort=medium` for straightforward or mechanical work).
