@@ -12,9 +12,9 @@ Keep the main thread thin. Delegate bulk file reads, multi-file edits, and paral
 
 Subagents start at `high` (`effort=high`, `reasoningEffort=high`, `thought_level=high`, `variant=high`). Step down to `medium` (or `low` on DeepSeek for mechanical `/swarm` slices) for straightforward or mechanical work. Raise to `xhigh` only for the hardest architecture, concurrency, or security work. Never go above `xhigh`, and never pass `fastMode`.
 
-## GPT-6.2 Astra and Sol
+## GPT-6.3 Astra and GPT-6.2 Sol
 
-- `codex/gpt-6.2-astra reasoningEffort=high` runs independent code reviews (`thermo-nuclear-review`, PR review gates). It also runs a tightly scoped, high-difficulty implementation brief once the orchestrator has resolved the intent and named a checkable outcome. Use `reasoningEffort=xhigh` for security and the hardest work.
+- `codex/gpt-6.3-astra reasoningEffort=high` runs independent code reviews (`thermo-nuclear-review`, PR review gates). It also runs a tightly scoped, high-difficulty implementation brief once the orchestrator has resolved the intent and named a checkable outcome. Use `reasoningEffort=xhigh` for security and the hardest work.
 - `codex/gpt-6.2-sol reasoningEffort=high` runs routine PR reviews, and in `fleet/t3-pstack-models.md` runs `bug-fix`, `perf-issue`, and `hillclimb`.
 
 ## Fable 5.2

@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first. The Cursor-to-T3 rewrite rules live in [`tools/substitutions.json`](tools/substitutions.json), and the [sync boundary](CONTRIBUTING.md#the-sync-boundary) in `CONTRIBUTING.md` defines how a change to upstream's skill content is declared.
 
+## 2.11.1-fleet.2 - Switch GPT-6.2 Astra to GPT-6.3 Astra
+
+- `poteto-mode/routing-policy.md` switches `codex/gpt-6.2-astra` to `codex/gpt-6.3-astra` for independent code reviews and scoped, high-difficulty implementation.
+
 ## 2.11.1-fleet.1 - Merge upstream 2.11.1
 
 Merged `chhoumann/t3-pstack` `2.11.1` into the personal fleet fork.
