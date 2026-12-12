@@ -2,6 +2,10 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first. The Cursor-to-T3 rewrite rules live in [`tools/substitutions.json`](tools/substitutions.json), and the [sync boundary](CONTRIBUTING.md#the-sync-boundary) in `CONTRIBUTING.md` defines how a change to upstream's skill content is declared.
 
+## 2.11.1-fleet.3 - Expand GPT-6.3 Astra routing and opt-in persistent mode
+
+- `poteto-mode/routing-policy.md` reflects moving `bug-fix`, `perf-issue`, `hillclimb`, and `arena runners` to `codex/gpt-6.3-astra`, adds large-scale refactors/codebase migrations and video/screen-recording debugging to Astra's lane (with Opus 5.5 / Fable 5.2 fallback on false-positive security refusals), keeps `codex/gpt-6.2-sol` for routine PR reviews and high-volume fallback, and documents opt-in `reasoningEffort=persistent` on explicit user request.
+
 ## 2.11.1-fleet.2 - Switch GPT-6.2 Astra to GPT-6.3 Astra
 
 - `poteto-mode/routing-policy.md` switches `codex/gpt-6.2-astra` to `codex/gpt-6.3-astra` for independent code reviews and scoped, high-difficulty implementation.

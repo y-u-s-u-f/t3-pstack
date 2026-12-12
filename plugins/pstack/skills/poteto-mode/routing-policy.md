@@ -10,12 +10,12 @@ Keep the main thread thin. Delegate bulk file reads, multi-file edits, and paral
 
 ## Effort
 
-Subagents start at `high` (`effort=high`, `reasoningEffort=high`, `thought_level=high`, `variant=high`). Step down to `medium` (or `low` on DeepSeek for mechanical `/swarm` slices) for straightforward or mechanical work. Raise to `xhigh` only for the hardest architecture, concurrency, or security work. Never go above `xhigh`, and never pass `fastMode`.
+Subagents start at `high` (`effort=high`, `reasoningEffort=high`, `thought_level=high`, `variant=high`). Step down to `medium` (or `low` on DeepSeek for mechanical `/swarm` slices) for straightforward or mechanical work. Raise to `xhigh` only for the hardest architecture, concurrency, or security work. Never go above `xhigh` by default, and never pass `fastMode`. On `codex/gpt-6.3-astra`, `reasoningEffort=persistent` is opt-in only: use it only when the user explicitly requests it for long-horizon `hillclimb` or massive codebase migration runs.
 
 ## GPT-6.3 Astra and GPT-6.2 Sol
 
-- `codex/gpt-6.3-astra reasoningEffort=high` runs independent code reviews (`thermo-nuclear-review`, PR review gates). It also runs a tightly scoped, high-difficulty implementation brief once the orchestrator has resolved the intent and named a checkable outcome. Use `reasoningEffort=xhigh` for security and the hardest work.
-- `codex/gpt-6.2-sol reasoningEffort=high` runs routine PR reviews, and in `fleet/t3-pstack-models.md` runs `bug-fix`, `perf-issue`, and `hillclimb`.
+- `codex/gpt-6.3-astra reasoningEffort=high` runs `bug-fix`, `perf-issue`, `hillclimb`, `arena runners`, `arena cross-judge pool`, and `interrogate reviewers` (per `fleet/t3-pstack-models.md`), as well as independent code reviews (`thermo-nuclear-review`, PR review gates), tightly scoped high-difficulty implementation briefs once the orchestrator has resolved intent and named a checkable outcome, large-scale refactors and codebase migrations, and multimodal debugging from screen recordings or video. Step down to `reasoningEffort=medium` for simpler bugs, or use `reasoningEffort=xhigh` for security and the hardest work. If Astra hits a false-positive security refusal on legitimate low-level or security work, fall back to Opus 5.5 or Fable 5.2.
+- `codex/gpt-6.2-sol reasoningEffort=high` runs routine PR reviews and serves as a lighter high-volume Codex fallback if Codex Pro quota tightens.
 
 ## Fable 5.2
 
