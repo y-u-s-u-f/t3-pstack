@@ -1,18 +1,47 @@
 # CHANGES
 
-This file is the release changelog, with one `## <version> - <title>` entry per release, newest first. The Cursor-to-T3 rewrite rules live in [`tools/substitutions.json`](tools/substitutions.json), and the [sync boundary](CONTRIBUTING.md#the-sync-boundary) in `CONTRIBUTING.md` defines how a change to upstream's skill content is declared.
+## 3.1.2-fleet.1 - Merge upstream 3.1.2
 
-## 2.11.1-fleet.3 - Expand GPT-6.3 Astra routing and opt-in persistent mode
+Merged `chhoumann/t3-pstack` `3.1.2` into the personal fleet fork.
 
-- `poteto-mode/routing-policy.md` reflects moving `bug-fix`, `perf-issue`, `hillclimb`, and `arena runners` to `codex/gpt-6.3-astra`, adds large-scale refactors/codebase migrations and video/screen-recording debugging to Astra's lane (with Opus 5.5 / Fable 5.2 fallback on false-positive security refusals), keeps `codex/gpt-6.2-sol` for routine PR reviews and high-volume fallback, and documents opt-in `reasoningEffort=persistent` on explicit user request.
+## 3.1.2 - Fix Codex cleanup when the marketplace is gone
 
-## 2.11.1-fleet.2 - Switch GPT-6.2 Astra to GPT-6.3 Astra
+A marketplace refresh during `disable` could restore the plugin cache and leave `update` and `doctor` stuck. `disable` now removes the verified single-plugin Git marketplace before removing the plugin.
 
-- `poteto-mode/routing-policy.md` switches `codex/gpt-6.2-astra` to `codex/gpt-6.3-astra` for independent code reviews and scoped, high-difficulty implementation.
+If `t3-pstack` is off, run `npx -y github:chhoumann/t3-pstack update` to remove the recognized cache and stale hook approval. If ownership is unclear, `doctor` explains how to review and remove the plugin.
 
-## 2.11.1-fleet.1 - Merge upstream 2.11.1
+## 3.1.1 - Fix Codex installs with Git line ending conversion enabled
 
-Merged `chhoumann/t3-pstack` `2.11.1` into the personal fleet fork.
+Git now checks out the same bytes the installer verifies, even with `core.autocrlf=true` ([#123](https://github.com/chhoumann/t3-pstack/issues/123)). Previously, Git could convert the Codex marketplace copy to CRLF. The installer then rejected the plugin, and `doctor` could report a previously trusted hook as `modified`.
+
+Once `v3.1.1` is published, run `npx -y github:chhoumann/t3-pstack update` from 3.1.0 or retry `npx -y github:chhoumann/t3-pstack install` if setup failed. The checkout rule ships in the new tag. Retrying the old tag still uses the old rules.
+
+## 3.1.0 - Add control-ui for web and Electron apps
+
+- Port `control-ui` from Cursor Team Kit. For browser work you request, it uses the tool you name or defaults to T3's shared preview when available. Project tests use their own runner. The skill includes Playwright and CDP examples for local checks.
+- Fix Codex `plugin/list` timeouts during installation and `doctor` ([#120](https://github.com/chhoumann/t3-pstack/issues/120)). The installer now asks only for local marketplaces, including installed Git marketplaces, and scans each chunk of the reply once.
+
+## 3.0.0 - Load pstack only on T3 launches
+
+**Upgrading from 2.11.1 to 3.0.0 requires one-time T3 setup on each machine.** Run `npx -y github:chhoumann/t3-pstack update`. The installer immediately retires verified global loaders and disables Codex’s plugin by default. A missing launch setting for an enabled instance with an available CLI produces `setup needed` and exit status 1. Disabled instances and missing CLIs get warnings with the lines to add before using them. New T3 chats will lack pstack wherever setup is incomplete. The installer never edits your T3 settings.
+
+1. Copy the printed settings into **each** T3 provider instance you use, including built-in defaults and instances enabled in a project. **Turn Sensitive off for the non-secret paths below.** Re-enter any path previously saved as Sensitive. Keep credentials sensitive. Keep these launch settings out of your shell and projects.
+2. Rerun `npx -y github:chhoumann/t3-pstack update` to finish installation, then run `npx -y github:chhoumann/t3-pstack doctor`.
+3. Restart provider servers and open new T3 chats. Existing chats keep their history.
+
+In each provider instance use the absolute paths the installer prints. Here `D` means the absolute path to `~/.local/share/t3-pstack`.
+
+- Claude Code Environment gets `CLAUDE_CODE_PLUGIN_DIRS=D/plugin`. Append the path if you already use this list.
+- Codex Launch arguments get `-c plugins.t3-pstack@t3-pstack.enabled=true`. If `T3CODE_CODEX_LAUNCH_ARGS` is set and nonempty, append the argument there in the instance instead. Use an existing Codex installation. T3's managed Codex ignores launch arguments. Standalone Codex can show a disabled plugin row.
+- Antigravity needs no change. T3 already uses a private profile.
+- OpenCode is off by default. For OpenCode 1 and 2, Environment gets `OPENCODE_CONFIG=D/opencode.json`. Leave `serverUrl` blank so T3 launches a dedicated server. See [OpenCode](docs/OPENCODE.md) for existing overlays.
+- Kiro Environment gets the private absolute `KIRO_HOME=D/kiro/<instance-id>` printed for that instance. You may need to sign in separately.
+
+Use the same `T3CODE_HOME` and supply any other homes on every run with `--claude-home`, `--codex-home` or `--kiro-home`.
+
+Use `npx -y github:chhoumann/t3-pstack disable`, `enable` or `status`. Updates preserve the off choice. Enabling installs the plugin again and can require network access. The model sheet still controls routing independently.
+
+To go back, run `disable`, undo the T3 settings above and run `npx -y github:chhoumann/t3-pstack#v2.11.1 install`. This restores global discovery. Delete the empty off marker with `rm ~/.local/share/t3-pstack/off` (PowerShell `Remove-Item ~/.local/share/t3-pstack/off`). Otherwise a later `update` will remove the global install and leave T3 off. Use the `#v2.11.1` tag for every command while on 2.11.1. Claude Code may fetch the latest marketplace version and report a version mismatch. Run `update` and repeat setup when you return to 3.0.0.
 
 ## 2.11.1 - Claude Code installs the plugin again, and installer, OpenCode, and sync fixes
 
