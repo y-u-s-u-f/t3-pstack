@@ -82,17 +82,17 @@ Sheet syntax (checked by `plugins/pstack/skills/setup-pstack/scripts/t3-sheet.mj
 
 The nine roles and shipped defaults live in `plugins/pstack/models.json`. Omitted roles use their skill defaults:
 
-- **Default tier** (`claudeAgent/claude-opus-5-5 effort=xhigh`): `feature, refactoring` (one role label), `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`.
-- **Fast tier** (`claudeAgent/claude-opus-5-5 effort=high`): `swarm workers`.
-- **Panels** (`claudeAgent/claude-fable-5-2 effort=high, claudeAgent/claude-opus-5-5 effort=high, antigravity/gemini-4-neon thought_level=xhigh`): `arena runners`, `interrogate reviewers`.
-- **Cross-judge pool** (`claudeAgent/claude-opus-5-5 effort=high, antigravity/gemini-4-neon thought_level=xhigh`): `arena cross-judge pool`. Arena picks one judge from this ordered list using a vendor other than the parent thread's. Fable and Claude share one vendor, `inherit-parent` and `auto` never judge, and candidates never run simultaneously.
+- **Default tier** (`claudeAgent/claude-opus-5-6 effort=high`): `feature, refactoring` (one role label), `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`.
+- **Fast tier** (`opencode/opencode-go/deepseek-v4.1-flash variant=high`): `swarm workers`.
+- **Panels** (`claudeAgent/claude-opus-5-6 effort=high, codex/gpt-6.3-astra reasoningEffort=high, antigravity/gemini-4-neon thought_level=high`): `arena runners`, `interrogate reviewers`.
+- **Cross-judge pool** (`codex/gpt-6.3-astra reasoningEffort=high, claudeAgent/claude-opus-5-6 effort=high, antigravity/gemini-4-neon thought_level=high`): `arena cross-judge pool`. Arena picks one judge from this ordered list using a vendor other than the parent thread's. Fable and Claude share one vendor, `inherit-parent` and `auto` never judge, and candidates never run simultaneously.
 
 Retired roles from older sheets pass `doctor` with a warning until `setup-pstack` drops them.
 
 For example, choosing two reviewers from the three-entry default panel looks like this (two is a custom choice, not the default):
 
 ```text
-interrogate reviewers: claudeAgent/claude-opus-5-5 effort=high, antigravity/gemini-4-neon thought_level=xhigh
+interrogate reviewers: claudeAgent/claude-opus-5-6 effort=high, antigravity/gemini-4-neon thought_level=high
 ```
 
 `interrogate` calls `delegate_task` once per reviewer with `role: "review"` and that entry's `providerInstanceId`, `model`, and `options` in `target` (omitting `target` for `inherit-parent` or `auto`). It copies uncommitted changes into each reviewer's worktree, reruns reported commands, merges duplicates, and prints a dispatch ledger.

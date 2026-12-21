@@ -26,6 +26,14 @@
       "displayName": "Claude",
       "models": [
         {
+          "id": "claude-opus-5-6",
+          "label": "Claude Opus 5.6",
+          "options": [
+            { "id": "effort", "values": ["low", "medium", "high", "xhigh", "max", "ultrathink"], "default": "medium" },
+            { "id": "ultracode", "values": [false, true] }
+          ]
+        },
+        {
           "id": "claude-opus-5-5",
           "label": "Claude Opus 5.5",
           "options": [

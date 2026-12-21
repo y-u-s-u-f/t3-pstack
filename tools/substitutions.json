@@ -27,7 +27,7 @@
     {
       "pattern": "So `medium` turns `claude-opus-5-5-xhigh-fast` into `claude-opus-5-5-high-fast` and `claude-opus-5-5-high-fast` into `claude-opus-5-5-medium-fast`, and `small` turns them into `claude-opus-5-5-medium-fast` and `claude-opus-5-5-low-fast`. Opus 5.5 always runs its `-fast` slug, so every Opus 5.5 value ends in `-fast`. Fable 5.2 and Gemini have no fast slug, so never write one. Gemini 4 Neon slugs run from `low` to `xhigh` with no `max` or `fast` slug, so its seat runs at `gemini-4-neon-xhigh`, its top slug. A Gemini 4 Neon entry in a panel role takes its own target, `xhigh` moved by the budget, so `large` keeps `gemini-4-neon-xhigh`, `medium` writes `gemini-4-neon-high`, and `small` writes `gemini-4-neon-medium`.",
       "files": "^skills/setup-pstack/SKILL\\.md$",
-      "replacement": "So `medium` turns `effort=xhigh` into `effort=high` and `effort=high` into `effort=medium`, and `small` turns them into `effort=medium` and `effort=low`. Opus 5.5 runs at standard speed, so never write `fastMode`, which on T3 is a priced fast mode. Claude lists no `fastMode` for Fable 5.2, and no provider lists a speed option for a Gemini model, so never write one. Gemini 4 Neon's reasoning levels run from `low` to `xhigh` with no `max`, so its seat runs at `xhigh`, its top level. A Gemini 4 Neon entry in a panel role takes its own target, `xhigh` moved by the budget, so `large` keeps `thought_level=xhigh` on Antigravity, `medium` writes `thought_level=high`, and `small` writes `thought_level=medium`.",
+      "replacement": "So `medium` turns `effort=xhigh` into `effort=high` and `effort=high` into `effort=medium`, and `small` turns them into `effort=medium` and `effort=low`. Opus 5.6 runs at standard speed, so never write `fastMode`, which on T3 is a priced fast mode. Claude lists no `fastMode` for Fable 5.2, and no provider lists a speed option for a Gemini model, so never write one. Gemini 4 Neon's reasoning levels run from `low` to `xhigh` with no `max`, so its seat runs at `xhigh`, its top level. A Gemini 4 Neon entry in a panel role takes its own target, `xhigh` moved by the budget, so `large` keeps `thought_level=xhigh` on Antigravity, `medium` writes `thought_level=high`, and `small` writes `thought_level=medium`.",
       "rationale": "The sheet: a T3 entry carries its reasoning as an option, not a slug suffix. Cursor's -fast slug maps to the plain T3 model, because Claude's fastMode is a priced fast mode, not the same thing. Antigravity and OpenCode list only a reasoning option for their Gemini models, and Antigravity 1.5 lists thought_level low to xhigh for Gemini 4 Neon"
     },
     {
@@ -311,9 +311,15 @@
       "rationale": "The sheet: a T3 entry carries its reasoning level as a provider option, whose ID differs per provider"
     },
     {
+      "pattern": "two Opus 5.5 xhigh runs of the same brief",
+      "files": "^skills/poteto-mode/SKILL\\.md$",
+      "replacement": "two Opus 5.6 xhigh runs of the same brief",
+      "rationale": "Model names: the fork's default Opus is 5.6, set in models.json, while upstream's is 5.5"
+    },
+    {
       "pattern": "Opus 5.5 always runs its `-fast` slug.",
       "files": "^skills/poteto-mode/SKILL\\.md$",
-      "replacement": "Opus 5.5 runs at standard speed, so leave out `fastMode`, which on T3 is a priced fast mode.",
+      "replacement": "Opus 5.6 runs at standard speed, so leave out `fastMode`, which on T3 is a priced fast mode.",
       "rationale": "Cursor's -fast slug maps to the plain T3 model at the same effort, because Claude's fastMode is a priced fast mode, not the same thing"
     },
     {
@@ -701,7 +707,7 @@
     {
       "pattern": "An agent that only dispatches, polls, or packs results runs on `claude-opus-5-5-medium-fast`.",
       "files": "^skills/poteto-mode/playbooks/",
-      "replacement": "An agent that only dispatches, polls, or packs results runs on `claudeAgent/claude-opus-5-5 effort=medium`.",
+      "replacement": "An agent that only dispatches, polls, or packs results runs on `claudeAgent/claude-opus-5-6 effort=medium`.",
       "rationale": "Model names: Cursor's -fast slug maps to the plain T3 model at the same effort"
     },
     {

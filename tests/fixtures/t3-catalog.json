@@ -7,6 +7,12 @@
       "driverKind": "codex",
       "models": [
         {
+          "id": "gpt-6.3-astra",
+          "options": [
+            { "id": "reasoningEffort", "type": "select", "options": [{ "id": "low" }, { "id": "medium" }, { "id": "high" }, { "id": "xhigh" }, { "id": "max" }, { "id": "ultra" }, { "id": "persistent" }] }
+          ]
+        },
+        {
           "id": "gpt-6.2-astra",
           "options": [
             { "id": "reasoningEffort", "type": "select", "options": [{ "id": "low" }, { "id": "medium" }, { "id": "high" }, { "id": "xhigh" }, { "id": "max" }, { "id": "ultra" }] }
@@ -41,6 +47,10 @@
       "providerInstanceId": "claudeAgent",
       "driverKind": "claudeAgent",
       "models": [
+        {
+          "id": "claude-opus-5-6",
+          "options": [{ "id": "effort", "type": "select", "options": [{ "id": "low" }, { "id": "medium" }, { "id": "high" }, { "id": "xhigh" }, { "id": "max" }] }]
+        },
         {
           "id": "claude-opus-5-5",
           "options": [
