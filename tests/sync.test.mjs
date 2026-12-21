@@ -159,7 +159,7 @@ describe("applySubstitutions", () => {
     [
       "skills/poteto-mode/SKILL.md",
       "No role runs above xhigh. Opus 5.5 always runs its `-fast` slug. Verification always runs on the `swarm workers` model, `claude-opus-5-5-high-fast` by default.",
-      "No role runs above xhigh. Opus 5.5 runs at standard speed, so leave out `fastMode`, which on T3 is a priced fast mode. Verification always runs on the `swarm workers` entry (default in the **swarm** skill's Models section).",
+      "No role runs above xhigh. Opus 5.6 runs at standard speed, so leave out `fastMode`, which on T3 is a priced fast mode. Verification always runs on the `swarm workers` entry (default in the **swarm** skill's Models section).",
     ],
     [
       "skills/poteto-mode/SKILL.md",
@@ -169,7 +169,7 @@ describe("applySubstitutions", () => {
     [
       "skills/poteto-mode/playbooks/eval.md",
       "An agent that only dispatches, polls, or packs results runs on `claude-opus-5-5-medium-fast`.",
-      "An agent that only dispatches, polls, or packs results runs on `claudeAgent/claude-opus-5-5 effort=medium`.",
+      "An agent that only dispatches, polls, or packs results runs on `claudeAgent/claude-opus-5-6 effort=medium`.",
     ],
     [
       "agents/poteto-agent.md",

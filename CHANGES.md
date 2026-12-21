@@ -1,5 +1,11 @@
 # CHANGES
 
+## 3.1.2-fleet.2 - Default to Opus 5.6 and GPT-6.3 Astra
+
+- `models.json` now defaults to `claudeAgent/claude-opus-5-6` in place of Opus 5.5 and `codex/gpt-6.3-astra` in place of GPT-6.2 Astra, at the same effort in every role. The routing policy, the Eval playbook, and setup-pstack name the same models.
+- `docs/SETUP.md` lists the defaults `models.json` ships. It still showed upstream's.
+- The sheet marker stays `# defaults: 3`. A role line you already have keeps its model, and a role with no line takes the new default.
+
 ## 3.1.2-fleet.1 - Merge upstream 3.1.2
 
 Merged `chhoumann/t3-pstack` `3.1.2` into the personal fleet fork.
