@@ -64,7 +64,7 @@ hillclimb: claudeAgent/claude-opus-5-6 effort=high
 judgment and prose: claudeAgent/claude-opus-5-6 effort=high
 arena runners: claudeAgent/claude-opus-5-6 effort=high, codex/gpt-6.3-astra reasoningEffort=high, antigravity/gemini-4-neon thought_level=high
 arena cross-judge pool: codex/gpt-6.3-astra reasoningEffort=high, claudeAgent/claude-opus-5-6 effort=high, antigravity/gemini-4-neon thought_level=high
-swarm workers: opencode/opencode-go/deepseek-v4.1-flash variant=high
+swarm workers: claudeAgent/claude-sonnet-5-6 effort=high
 interrogate reviewers: claudeAgent/claude-opus-5-6 effort=high, codex/gpt-6.3-astra reasoningEffort=high, antigravity/gemini-4-neon thought_level=high
 session hook: on
 ```

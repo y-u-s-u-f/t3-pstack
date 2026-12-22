@@ -116,7 +116,7 @@ describe("checkSheet against a catalog", () => {
 
   test("a catalog that lists each option's values as a plain array, as orchestrator_capabilities returns, checks values", () => {
     // A copy of a live orchestrator_capabilities result, trimmed to four
-    // providers. It lists no GPT-6.3 Astra and no antigravity or opencode
+    // providers. It lists no GPT-6.3 Astra, no Sonnet 5.6, and no antigravity
     // instance, so only the tier defaults that name those fail; the Opus
     // defaults pass.
     const values = JSON.parse(readFileSync(join(root, "tests/fixtures/t3-catalog-values.json"), "utf8"));
@@ -124,7 +124,7 @@ describe("checkSheet against a catalog", () => {
     const missingDefault = (p) =>
       p.includes('(no line, tier default): codex/gpt-6.3-astra: "codex" does not list model "gpt-6.3-astra"') ||
       p.includes('(no line, tier default): antigravity/gemini-4-neon: no provider instance "antigravity" in this T3') ||
-      p.includes('(no line, tier default): opencode/opencode-go/deepseek-v4.1-flash: no provider instance "opencode" in this T3');
+      p.includes('(no line, tier default): claudeAgent/claude-sonnet-5-6: "claudeAgent" does not list model "claude-sonnet-5-6"');
     const valid = [
       "bug-fix: claudeAgent/claude-opus-5-5 effort=high fastMode=true",
       "feature, refactoring: codex/gpt-6.1-sol reasoningEffort=xhigh serviceTier=priority",

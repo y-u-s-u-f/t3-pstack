@@ -33,8 +33,8 @@ Say which reason applied.
 
 UI animation, visual polish, and computer use get no model roles of their own. Route them through the feature, bug-fix, and orchestrator rules above.
 
-## DeepSeek swarms
+## Swarm workers
 
-`swarm workers` (`opencode/opencode-go/deepseek-v4.1-flash`), run per [`../swarm/deepseek-workers.md`](../swarm/deepseek-workers.md), is only for `/swarm`.
+`swarm workers` (`claudeAgent/claude-sonnet-5-6 effort=high` by default) is only for `/swarm`. When the sheet's line names DeepSeek V4.1 Flash, run it per [`../swarm/deepseek-workers.md`](../swarm/deepseek-workers.md).
 
 This overrides the rules in [`SKILL.md`](SKILL.md) that send verification and trivial mechanical edits to `swarm workers`. Outside `/swarm`, verification, trivial or mechanical edits, parallel research sweeps, fixed-point bug hunts, and CLI or test checks run on Claude Opus 5.6 (`claudeAgent/claude-opus-5-6 effort=high`, stepping down to `effort=medium` for straightforward or mechanical work).
