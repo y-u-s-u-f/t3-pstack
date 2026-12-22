@@ -605,9 +605,32 @@ describe("the model sheet", () => {
     expect(doctorSheet(sheet, homes, { catalog: null, roles, tiers, hint: FIX })[0]).toEqual({
       name: "machine sheet valid",
       ok: false,
-      detail: 'bug-fix: "claude-opus" does not start with <providerInstanceId>/<modelId>; "how critics" is not a pstack role',
+      detail: 'bug-fix: "claude-opus" does not start with <providerInstanceId>/<modelId>',
       fix: "run /t3-pstack:setup-pstack in a T3 thread",
     });
+  });
+
+  test("doctor passes a sheet with the user's own roles, and warns that no skill reads them", () => {
+    const { homes, sheet } = machine();
+    mkdirSync(join(sheet, ".."), { recursive: true });
+    const own = [
+      "bug-fix: claudeAgent/claude-opus-5-5 effort=xhigh",
+      "main feed: claudeAgent/claude-opus-5-5 effort=high",
+      "swarm workers fallback: claudeAgent/claude-opus-5-5 effort=high",
+      "session hook: on",
+    ];
+    writeFileSync(sheet, `${own.join("\n")}\n`);
+    expect(doctorSheet(sheet, homes, { catalog: null, roles, tiers, retired, hint: FIX })).toEqual([
+      { name: "machine sheet valid", ok: true, detail: "every line parses (pass --catalog to check targets)" },
+      { name: "home sheets", ok: true, detail: "none differ from it" },
+      {
+        name: "other roles",
+        ok: false,
+        detail: 'no pstack skill reads "main feed", "swarm workers fallback"',
+        fix: "nothing to do if you added them; otherwise correct the role name",
+        warn: true,
+      },
+    ]);
   });
 
   test("doctor passes a sheet that still carries retired lines, and warns that setup-pstack drops them", () => {

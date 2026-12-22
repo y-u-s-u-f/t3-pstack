@@ -54,8 +54,8 @@ export function panelFamilies(entries) {
 
 // Every line but blank lines and `#` headings, as `{ line, key, value }`, with
 // no key or value when the line is not exactly `<key>: <value>`. setup-pstack
-// writes the sheet, so it holds no prose, and one strict rule leaves no shape a
-// misspelled role line can slip through.
+// writes the sheet, so it holds no prose, and one strict rule rejects every
+// other shape.
 export function parseSheet(markdown) {
   return markdown
     .replace(/^\uFEFF/, "")
@@ -74,7 +74,9 @@ export function parseSheet(markdown) {
 // two model families. A role with no line runs on its tier's default, so that
 // default must dispatch here too.
 // A `retired` role's line is one a released sheet still carries and no skill
-// reads, so it passes unchecked until setup-pstack drops it.
+// reads, so it passes unchecked until setup-pstack drops it. A line for any
+// other role that models.json does not list is the user's own: it takes one
+// entry or a list, and each must parse and dispatch like any role's.
 // With no catalog, as in the installer's doctor, only the grammar is checked.
 export function checkSheet(sheet, { roles, defaults, catalog, retired = [] }) {
   const problems = [];
@@ -98,13 +100,9 @@ export function checkSheet(sheet, { roles, defaults, catalog, retired = [] }) {
       continue;
     }
     const role = byRole.get(key);
-    if (!role) {
-      problems.push(`"${key}" is not a pstack role`);
-      continue;
-    }
     const texts = value.split(",");
-    const isList = Array.isArray(defaults[role.tier]);
-    if (!isList && texts.length > 1) problems.push(`${key}: takes one entry, not a list`);
+    const isList = role && Array.isArray(defaults[role.tier]);
+    if (role && !isList && texts.length > 1) problems.push(`${key}: takes one entry, not a list`);
     const entries = [];
     for (const text of texts) {
       try {

@@ -45,6 +45,7 @@ function link(target, path) {
   return "linked";
 }
 const REFUSED = "since this system refused a symlink";
+const quoted = (keys) => keys.map((key) => `"${key}"`).join(", ");
 
 // A sheet a home links to from outside every home, such as one kept in a
 // dotfiles repository, is the user's file to keep.
@@ -103,6 +104,10 @@ export function doctorSheet(sheet, homes, { catalog, roles, tiers, retired = [],
   // A retired line passes, so a released sheet keeps working, and setup-pstack
   // drops it on its next run.
   const stale = [...new Set(lines.map(({ key }) => key).filter((key) => retired.includes(key)))];
+  // The user's own roles pass too. Naming them shows a misspelled role line,
+  // whose role would otherwise run on its default unnoticed.
+  const known = new Set([...roles.flatMap((r) => [r.role, r.alias]), ...retired, "session hook", "default effort"]);
+  const other = [...new Set(lines.map(({ key }) => key).filter((key) => key && !known.has(key)))];
   const shadowing = old.filter((path) => !resolvesTo(path, sheet) && !sameBytes(path, sheet));
   const copies = old.filter((path) => !lstatSync(path).isSymbolicLink() && !resolvesTo(path, sheet) && sameBytes(path, sheet));
   return [
@@ -126,7 +131,10 @@ export function doctorSheet(sheet, homes, { catalog, roles, tiers, retired = [],
       ? [check("home sheet copies", false, `${copies.join(", ")} copy it and won't follow later edits to it`, `${hint} to link each; on Windows, turn on Developer Mode first`, true)]
       : []),
     ...(stale.length
-      ? [check("retired roles", false, `no skill reads ${stale.map((key) => `"${key}"`).join(", ")}`, `${SETUP_HINT}, which drops them`, true)]
+      ? [check("retired roles", false, `no skill reads ${quoted(stale)}`, `${SETUP_HINT}, which drops them`, true)]
+      : []),
+    ...(other.length
+      ? [check("other roles", false, `no pstack skill reads ${quoted(other)}`, "nothing to do if you added them; otherwise correct the role name", true)]
       : []),
   ];
 }

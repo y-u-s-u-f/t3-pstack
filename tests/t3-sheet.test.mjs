@@ -116,7 +116,7 @@ describe("checkSheet against a catalog", () => {
 
   test("a catalog that lists each option's values as a plain array, as orchestrator_capabilities returns, checks values", () => {
     // A copy of a live orchestrator_capabilities result, trimmed to four
-    // providers. It lists no GPT-6.3 Astra and no antigravity or opencode
+    // providers. It lists no GPT-6.3 Astra, no Sonnet 5.6, and no antigravity
     // instance, so only the tier defaults that name those fail; the Opus
     // defaults pass.
     const values = JSON.parse(readFileSync(join(root, "tests/fixtures/t3-catalog-values.json"), "utf8"));
@@ -124,7 +124,7 @@ describe("checkSheet against a catalog", () => {
     const missingDefault = (p) =>
       p.includes('(no line, tier default): codex/gpt-6.3-astra: "codex" does not list model "gpt-6.3-astra"') ||
       p.includes('(no line, tier default): antigravity/gemini-4-neon: no provider instance "antigravity" in this T3') ||
-      p.includes('(no line, tier default): opencode/opencode-go/deepseek-v4.1-flash: no provider instance "opencode" in this T3');
+      p.includes('(no line, tier default): claudeAgent/claude-sonnet-5-6: "claudeAgent" does not list model "claude-sonnet-5-6"');
     const valid = [
       "bug-fix: claudeAgent/claude-opus-5-5 effort=high fastMode=true",
       "feature, refactoring: codex/gpt-6.1-sol reasoningEffort=xhigh serviceTier=priority",
@@ -288,10 +288,38 @@ describe("checkSheet against a catalog", () => {
     expect(check("strongest judgment: provider-gone/model-gone\narchitect runners: provider-gone/model-gone")).toEqual([]);
   });
 
-  test("default effort, an unknown role, and a bad hook value fail; headings and blank lines pass", () => {
+  test("a line for a role no skill reads passes when its entries dispatch, one or several", () => {
+    const own = [
+      "main feed: claudeAgent/claude-opus-5-5 effort=high",
+      "tiny fix: inherit-parent",
+      "council seats: claudeAgent/claude-fable-5-2 effort=high, grok/grok-4.7",
+      "social daily write-up: claudeAgent/claude-opus-5-5 effort=high",
+    ];
+    expect(check(own.join("\n"))).toEqual([]);
+  });
+
+  test("a line for a role no skill reads still fails when it is malformed or its target cannot run", () => {
+    const own = [
+      "main feed: claude-opus",
+      "helper: grok/grok-9",
+      "issue: cursor/grok-4.7",
+      "verifier: claudeAgent/claude-opus-5-5 effort=extreme",
+      "council seats: grok/grok-4.7, grok/grok-4.7",
+      "Tiny Fix: grok/grok-4.7",
+    ];
+    expect(check(own.join("\n"))).toEqual([
+      'main feed: "claude-opus" does not start with <providerInstanceId>/<modelId>',
+      'helper: grok/grok-9: "grok" does not list model "grok-9"',
+      'issue: cursor/grok-4.7: "cursor" cannot run child tasks (Provider is not authenticated.)',
+      "verifier: claudeAgent/claude-opus-5-5: effort=extreme is not one of low, medium, high, xhigh, max",
+      "council seats: lists the same target twice",
+      'line 6: not a "<role>: <value>" line (lowercase role, one space after the colon, no indent or markup)',
+    ]);
+  });
+
+  test("default effort and a bad hook value fail; headings and blank lines pass", () => {
     expect(check("# Sheet\n\ndefault effort: session\nhow critics: grok/grok-4.7\nsession hook: of")).toEqual([
       "default effort: T3 entries carry their own options; delete this line",
-      '"how critics" is not a pstack role',
       'session hook: "of" is not on or off',
     ]);
   });

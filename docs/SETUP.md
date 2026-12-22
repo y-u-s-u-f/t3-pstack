@@ -83,11 +83,11 @@ Sheet syntax (checked by `plugins/pstack/skills/setup-pstack/scripts/t3-sheet.mj
 The nine roles and shipped defaults live in `plugins/pstack/models.json`. Omitted roles use their skill defaults:
 
 - **Default tier** (`claudeAgent/claude-opus-5-6 effort=high`): `feature, refactoring` (one role label), `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`.
-- **Fast tier** (`opencode/opencode-go/deepseek-v4.1-flash variant=high`): `swarm workers`.
+- **Fast tier** (`claudeAgent/claude-sonnet-5-6 effort=high`): `swarm workers`.
 - **Panels** (`claudeAgent/claude-opus-5-6 effort=high, codex/gpt-6.3-astra reasoningEffort=high, antigravity/gemini-4-neon thought_level=high`): `arena runners`, `interrogate reviewers`.
 - **Cross-judge pool** (`codex/gpt-6.3-astra reasoningEffort=high, claudeAgent/claude-opus-5-6 effort=high, antigravity/gemini-4-neon thought_level=high`): `arena cross-judge pool`. Arena picks one judge from this ordered list using a vendor other than the parent thread's. Fable and Claude share one vendor, `inherit-parent` and `auto` never judge, and candidates never run simultaneously.
 
-Retired roles from older sheets pass `doctor` with a warning until `setup-pstack` drops them.
+Retired roles from older sheets pass `doctor` with a warning until `setup-pstack` drops them. A sheet may also carry lines for your own roles, which no pstack skill reads. `doctor` names them in a warning, and each must still parse and dispatch like any role's. `setup-pstack` does not keep them on a rerun.
 
 For example, choosing two reviewers from the three-entry default panel looks like this (two is a custom choice, not the default):
 

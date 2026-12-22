@@ -48,6 +48,10 @@
       "driverKind": "claudeAgent",
       "models": [
         {
+          "id": "claude-sonnet-5-6",
+          "options": [{ "id": "effort", "type": "select", "options": [{ "id": "low" }, { "id": "medium" }, { "id": "high" }, { "id": "xhigh" }, { "id": "max" }] }]
+        },
+        {
           "id": "claude-opus-5-6",
           "options": [{ "id": "effort", "type": "select", "options": [{ "id": "low" }, { "id": "medium" }, { "id": "high" }, { "id": "xhigh" }, { "id": "max" }] }]
         },

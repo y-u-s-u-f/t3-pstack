@@ -1,5 +1,10 @@
 # CHANGES
 
+## 3.1.2-fleet.3 - Keep your own roles, default swarm workers to Sonnet 5.6
+
+- A model sheet may carry lines for roles pstack does not list. `doctor`, `install` and `update` used to fail on them. They now name them in a warning, and `t3-sheet.mjs` still fails a malformed line or a target that cannot run.
+- `swarm workers` now defaults to `claudeAgent/claude-sonnet-5-6 effort=high` instead of DeepSeek V4.1 Flash. A sheet line you already have keeps its model. DeepSeek still works when a sheet or you name it.
+
 ## 3.1.2-fleet.2 - Default to Opus 5.6 and GPT-6.3 Astra
 
 - `models.json` now defaults to `claudeAgent/claude-opus-5-6` in place of Opus 5.5 and `codex/gpt-6.3-astra` in place of GPT-6.2 Astra, at the same effort in every role. The routing policy, the Eval playbook, and setup-pstack name the same models.
